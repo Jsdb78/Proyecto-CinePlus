@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package Modelo;
+//Representa el combo de palomitas dentro de CinePlus.
+//Hereda de Combo y conserva el precio base asignado sin recargos extra.
 
 /**
  *

@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package Modelo;
+//Representa el combo de hotdog con bebida dentro del proyecto.
+//Hereda de Combo y mantiene el mismo precio base sin cargos adicionales.
 
 /**
  *

@@ -3,20 +3,411 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package Vista;
+import Modelo.*; // se utiliza el * para importar todas las clases y las interfaces publicas en el paquete
+import java.util.ArrayList;
 
 /**
  *
  * @author PC
  */
+
+// Ventana principal de CinePlus donde se eligen funciones, asientos, combos y se arma el resumen de la venta
+
 public class VentanaCinePlus extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaCinePlus.class.getName());
     
+    //Estado actual de la compra: sala activa, sillas elegidas, boletos, función y combos base
+    private Sala salaActual;
+    private ArrayList<String> sillasSeleccionadas = new ArrayList<String>();
+    private int  cantidadBoletos = 1;
+    private FuncionCine funcionActual;
+    private ComboPalomitas comboPalomitasBase = new ComboPalomitas("Combo Palomitas (Grande)", 100.0);
+    private ComboHotdog comboHotdogBase = new ComboHotdog("Combo Hotdog + Bebida", 110.0);
+    
+    //Prepara la ventana, centra la pantalla y deja listas funciones, horarios y combos
     public VentanaCinePlus() {
         initComponents();
         setLocationRelativeTo(null);
+
+        inicializarFunciones();
+        cargarHorariosDisponibles();
+        
+        configurarEventosCombos();
+        reiniciarCombos();
+    }
+    
+    //Agrupa una función con su sala correspondiente para enlazarlos facilmente
+    private static class DetalleFuncion{
+        FuncionCine funcion;
+        Sala sala;
+
+        //Guarda la funcion y la sala asignada a ella
+        public DetalleFuncion(FuncionCine funcion, Sala sala) {
+            this.funcion = funcion;
+            this.sala = sala;
+        }
+        
+    }
+    
+    //Catalogo general de funciones disponibles y bandera para evitar disparos repetidos al llenar horarios
+    private ArrayList<DetalleFuncion> catalogoFunciones = new ArrayList<DetalleFuncion>();
+    private boolean actualizandoHorarios = false;
+    
+    //Crea las salas normales y VIP y carga todas las funciones disponibles en el catalogo
+    private void inicializarFunciones(){
+        catalogoFunciones.clear();
+        
+        //Salas Normales de 4 Filas * 6 Columnas
+        Sala sala1 = new Sala(1,4,6);
+        Sala sala2 = new Sala(2,4,6);
+        Sala sala3 = new Sala(3,4,6);
+        Sala sala4 = new Sala(4,4,6);
+        
+        //Salas VIP de 2 Filas * 4 Columnas
+        Sala sala5 = new Sala(5,2,4);
+        Sala sala6 = new Sala(6,2,4);
+        
+        //SALAS #1 al #6 (Normal)
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionNormal("Avengers Doomsday", "10:30 AM", "Doblada al español", 120.0), sala1));
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionNormal("Avengers Doomsday", "2:30 PM", "Original c/subtitulos", 120.0), sala1));
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionNormal("Toy Story 5", "5:00 PM", "Original c/subtitulos", 120.0), sala1));
+        
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionNormal("Dune: Messiah", "12:00 PM", "Original c/subtitulos", 120.0), sala2));
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionNormal("Dune: Messiah", "5:00 PM", "Doblada al español", 120.0), sala2));
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionNormal("La galerista", "8:15 PM", "Doblada al español", 120.0), sala2));
+        
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionNormal("La galerista", "10:30 AM", "Doblada al español", 120.0), sala3));
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionNormal("La galerista", "2:30 PM", "Original c/subtitulos", 120.0), sala3));
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionNormal("Avengers Doomsday", "8:15 PM", "Doblada al español", 120.0), sala3));
+        
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionNormal("Toy Story 5", "12:00 PM", "Doblada al español", 120.0), sala4));
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionNormal("Toy Story 5", "2:30 PM", "Original c/subtitulos", 120.0), sala4));
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionNormal("Dune: Messiah", "8:15 PM", "Original c/subtitulos", 120.0), sala4));
+
+        //SALAS #5 Y #6 (VIP)
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionVIP("Avengers Doomsday", "5:00 PM", "Original c/subtitulos", 170.0), sala5));
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionVIP("Avengers Doomsday", "8:15 PM", "Doblada al español", 170.0), sala5));
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionVIP("Dune: Messiah", "2:30 PM", "Original c/subtitulos", 170.0), sala5));
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionVIP("Dune: Messiah", "8:15 PM", "Doblada al español", 170.0), sala5));
+        
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionVIP("La galerista", "5:00 PM", "Original c/subtitulos", 170.0), sala6));
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionVIP("La galerista", "8:15 PM", "Doblada al español", 170.0), sala6));
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionVIP("Toy Story 5", "2:30 PM", "Doblada al español", 170.0), sala6));
+        catalogoFunciones.add(new DetalleFuncion(
+            new FuncionVIP("Toy Story 5", "5:00 PM", "Original c/subtitulos", 170.0), sala6));
+    }
+      
+    // Valida la pelicula seleccionada del usuario
+    private String obtenerPeliculaSeleccionada(){
+        if (rdoPelicula2.isSelected()){
+            return "Dune: Messiah";
+        }
+        if (rdoPelicula3.isSelected()){
+            return "La galerista";
+        }
+        if (rdoPelicula4.isSelected()){
+            return "Toy Story 5";
+        }
+        return "Avengers Doomsday";
+    }    
+    
+    // Valida el idioma seleccionado por el usuario
+    private String obtenerIdiomaSeleccionado(){
+        if (rdoSubtitulada.isSelected()){
+            return "Original c/subtitulos";
+        }
+        return "Doblada al español";
+    }
+    
+    // Valida el tipo de sala seleccionado por el usuario
+    private String obtenerTipoSalaSeleccionada(){
+        if (rdoVIP.isSelected()){
+            return "Sala VIP";
+        }
+        return "Sala Normal";
+    }
+    
+    //Configuracion de Horarios dinamico segun lo que el usuario selecciona
+    private void cargarHorariosDisponibles() {
+    actualizandoHorarios = true;
+    cmbHorario.removeAllItems();
+
+    String peli = obtenerPeliculaSeleccionada();
+    String idioma = obtenerIdiomaSeleccionado();
+    String tipo = obtenerTipoSalaSeleccionada();
+
+    //Busca en el catalogo las funciones que coinciden con la selección actual
+    for (int i = 0; i < catalogoFunciones.size(); i++) {
+        DetalleFuncion df = catalogoFunciones.get(i);
+        FuncionCine f = df.funcion;
+
+        if (f.getPelicula().equals(peli)
+                && f.getIdioma().equals(idioma)
+                && f.getTipoSalon().equals(tipo)) {
+            cmbHorario.addItem(f.getHorario());
+        }
     }
 
+        actualizandoHorarios = false;
+        sincronizarFuncionDesdeHorario();
+    }
+
+    //Actualiza la funcion y sala activa segun el horario elegido, refresca textos y redibuja el mapa
+    private void sincronizarFuncionDesdeHorario() {
+        if (actualizandoHorarios) {
+            return;
+    }
+
+    String peli = obtenerPeliculaSeleccionada();
+    String idioma = obtenerIdiomaSeleccionado();
+    String tipo = obtenerTipoSalaSeleccionada();
+    Object itemHorario = cmbHorario.getSelectedItem();
+
+    funcionActual = null;
+    salaActual = null;
+
+    //Ubica el detalle exacto de funcion y sala para el horario seleccionado
+    if (itemHorario != null) {
+        String horario = itemHorario.toString();
+
+        for (int i = 0; i < catalogoFunciones.size(); i++) {
+            DetalleFuncion df = catalogoFunciones.get(i);
+            FuncionCine f = df.funcion;
+
+            if (f.getPelicula().equals(peli)
+                    && f.getIdioma().equals(idioma)
+                    && f.getTipoSalon().equals(tipo)
+                    && f.getHorario().equals(horario)) {
+                funcionActual = f;
+                salaActual = df.sala;
+                break;
+            }
+        }
+    }
+
+    //Muestra la sala y precio del boleto si hay funcion valida, o avisa que no hay funcion
+    if (funcionActual != null && salaActual != null) {
+        String etiquetaTipo = rdoVIP.isSelected() ? "VIP" : "Normal";
+        lblSalavalor.setText("Sala# " + salaActual.getNumeroSala() + " (" + etiquetaTipo + ")");
+        lblPrecioValor.setText("Precio Boleto: L. " + String.format("%.2f", funcionActual.calcularPrecioBoleto()));
+    } else {
+        lblSalavalor.setText("Sin función");
+        lblPrecioValor.setText("Precio Boleto: L. 0.00");
+    }
+
+    //Limpia sillas previas al cambiar de funcion y actualiza el mapa y el total
+        sillasSeleccionadas.clear();
+        dibujarMapaSillas();
+        actualizarTotalActual();
+    }
+    
+    //Revisa los cambios en las cantidades de combos para recalcular el total al instante
+    private void configurarEventosCombos() {
+        spnPalomitas.addChangeListener(new javax.swing.event.ChangeListener() {
+            //Se dispara cada vez que cambia la cantidad de palomitas
+            @Override
+            public void stateChanged(javax.swing.event.ChangeEvent e) {
+                actualizarTotalActual();
+            }
+        });
+
+        spnHotdog.addChangeListener(new javax.swing.event.ChangeListener() {
+            //Se dispara cada vez que cambia la cantidad de hotdogs
+            @Override
+            public void stateChanged(javax.swing.event.ChangeEvent e) {
+                actualizarTotalActual();
+            }
+        });
+    }
+
+    //Suma el valor de los boletos mas los combos marcados y muestra el total en pantalla
+    private void actualizarTotalActual() {
+        
+        double total = 0;
+
+        //Suma el valor de los boletos de la funcion actual
+        if (funcionActual != null) {
+            total = total + (funcionActual.calcularPrecioBoleto() * cantidadBoletos);
+        }
+
+        //Suma el combo de palomitas si esta marcado
+        if (chkPalomitas.isSelected()) {
+            int cantPal = (Integer) spnPalomitas.getValue();
+            total = total + (comboPalomitasBase.calcularPrecioCombo() * cantPal);
+        }
+
+        //Suma el combo de hotdog si esta marcado
+        if (chkHotdog.isSelected()) {
+            int cantHot = (Integer) spnHotdog.getValue();
+            total = total + (comboHotdogBase.calcularPrecioCombo() * cantHot);
+        }
+
+        lblTotalActual.setText("L. " + String.format("%.2f", total));
+    }
+
+    //Desmarca los combos, pone sus cantidades en cero y bloquea sus contadores
+    private void reiniciarCombos() {
+        chkPalomitas.setSelected(false);
+        spnPalomitas.setValue(0);
+        spnPalomitas.setEnabled(false);
+
+        chkHotdog.setSelected(false);
+        spnHotdog.setValue(0);
+        spnHotdog.setEnabled(false);
+    }
+    
+    //Generar mapas de las salas dinamicas segun lo que se va seleccionando
+    private void dibujarMapaSillas(){
+        pnlMapa.removeAll();
+        
+        //Si no hay sala activa, muestra un aviso y detiene el dibujo
+        if (salaActual == null){
+            pnlMapa.setLayout(new java.awt.FlowLayout());
+            pnlMapa.add(new javax.swing.JLabel("Seleccione una funcion valida para ver el mapa de las sillas."));
+            pnlMapa.revalidate();
+            pnlMapa.repaint();
+            return;
+        }
+        
+        int filas = salaActual.getFilas();
+        int columnas = salaActual.getColumnas();
+        
+        //Acomoda los botones de sillas en una cuadricula segun el tamaño de la sala
+        pnlMapa.setLayout(new java.awt.GridLayout(filas, columnas, 6, 6));
+        
+        //Colores para distinguir el estado de cada asiento
+        java.awt.Color colorOcupado = new java.awt.Color(37, 99, 235);//Azul
+        java.awt.Color colorLibre = new java.awt.Color(107, 114, 128);//Gris
+        java.awt.Color colorHower = new java.awt.Color(22, 163, 74);//Verde
+        java.awt.Color colorSeleccionado = new java.awt.Color(234, 179, 8);//Amarillo
+        
+        //Recorre filas (A, B, C...) y columnas (1, 2, 3...) para crear cada botón de silla
+        for(int f = 0; f < filas; f++){
+            char letrafila = (char) ('A' + f);
+            for(int c = 1; c <= columnas; c++){
+                String codigosilla = letrafila + String.valueOf(c);
+                javax.swing.JButton btnsilla = new javax.swing.JButton(codigosilla);
+                btnsilla.setFocusPainted(false);
+                btnsilla.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD,11));
+                
+                boolean disponible = salaActual.estaDisponible(codigosilla);
+                
+                if(!disponible){
+                    //Silla ocupada: se muestra en azul y no se puede pulsar
+                    btnsilla.setBackground(colorOcupado);
+                    btnsilla.setForeground(java.awt.Color.WHITE);
+                    btnsilla.setEnabled(false);
+                    btnsilla.setToolTipText("Ocupada");
+                }else{
+                    //Silla libre: se muestra en gris con efecto verde al pasar el mouse
+                    btnsilla.setBackground(colorLibre);
+                    btnsilla.setForeground(java.awt.Color.WHITE);
+                    btnsilla.setToolTipText("Libre");
+                    
+                    btnsilla.addMouseListener(new java.awt.event.MouseAdapter() {
+                        //Resalta en verde al poner el cursor encima si no esta seleccionada
+                        @Override
+                    public void mouseEntered(java.awt.event.MouseEvent e) {
+                        if (!sillasSeleccionadas.contains(codigosilla) && btnsilla.isEnabled()) {
+                            btnsilla.setBackground(colorHower);
+                        }
+                    }
+                        //Vuelve a gris al quitar el cursor si sigue sin seleccionarse
+                        @Override
+                        public void mouseExited(java.awt.event.MouseEvent e) {
+                            if (!sillasSeleccionadas.contains(codigosilla) && btnsilla.isEnabled()) {
+                                btnsilla.setBackground(colorLibre);
+                            }
+                        }
+                    });
+                    
+                    //Marca o desmarca la silla al hacer clic, respetando el limite de boletos
+                    btnsilla.addActionListener(new java.awt.event.ActionListener() {
+                    @Override
+                    public void actionPerformed(java.awt.event.ActionEvent e) {
+                        int limiteBoletos = obtenerCantidadBoletos();
+
+                        if (sillasSeleccionadas.contains(codigosilla)) {
+                            //Quita la seleccion y regresa el boton a gris
+                            sillasSeleccionadas.remove(codigosilla);
+                            btnsilla.setBackground(colorLibre);
+                            btnsilla.setForeground(java.awt.Color.WHITE);
+                        } else {
+                            //Valida que haya boletos elegidos y no se pase del maximo permitido
+                            if (limiteBoletos <= 0) {
+                                javax.swing.JOptionPane.showMessageDialog(
+                                        VentanaCinePlus.this,
+                                        "Selecciona al menos 1 boleto antes de elegir asientos."
+                                );
+                                return;
+                            }
+                            if (sillasSeleccionadas.size() >= limiteBoletos) {
+                                javax.swing.JOptionPane.showMessageDialog(
+                                        VentanaCinePlus.this,
+                                        "Solo puedes seleccionar hasta " + limiteBoletos + " silla(s)."
+                                );
+                                return;
+                            }
+                            //Agrega la silla a la seleccion y la pinta en amarillo
+                            sillasSeleccionadas.add(codigosilla);
+                            btnsilla.setBackground(colorSeleccionado);
+                            btnsilla.setForeground(java.awt.Color.BLACK);
+                        }
+                    }
+                });
+                }
+                pnlMapa.add(btnsilla);
+            } 
+        }
+        
+        //Refresca el panel para que los cambios visuales se vean de inmediato
+        pnlMapa.revalidate();
+        pnlMapa.repaint();
+    }
+    
+    //Obtencion de la cantidad de bloetos que ingrese el usuario en el spinner
+    private int obtenerCantidadBoletos() {
+        Object valor = spnBoletos.getValue();
+        if (valor instanceof Integer) {
+            return ((Integer) valor).intValue();
+        }
+        return 0;
+    }
+
+    //Cuenta cuantas sillas estan libres actualmente en la sala activa
+    private int contarSillasDisponibles() {
+        if (salaActual == null || salaActual.getSillas() == null) {
+            return 0;
+        }
+
+        int libres = 0;
+        for (Boolean disponible : salaActual.getSillas().values()) {
+            if (disponible != null && disponible) {
+                libres++;
+            }
+        }
+        return libres;
+    }
     /**
      * Creates new form FrmCarteleraCine
      */
@@ -78,24 +469,30 @@ public class VentanaCinePlus extends javax.swing.JFrame {
         bgPeliculas.add(rdoPelicula1);
         rdoPelicula1.setSelected(true);
         rdoPelicula1.setText("Avengers Doomsday");
+        rdoPelicula1.addActionListener(this::rdoPelicula1ActionPerformed);
 
         bgPeliculas.add(rdoPelicula2);
         rdoPelicula2.setText("Dune: Messiah");
+        rdoPelicula2.addActionListener(this::rdoPelicula2ActionPerformed);
 
         bgPeliculas.add(rdoPelicula3);
         rdoPelicula3.setText("La galerista");
+        rdoPelicula3.addActionListener(this::rdoPelicula3ActionPerformed);
 
         bgPeliculas.add(rdoPelicula4);
         rdoPelicula4.setText("Toy Story 5");
+        rdoPelicula4.addActionListener(this::rdoPelicula4ActionPerformed);
 
         lblIdioma.setText("Idioma:");
 
         bgIdioma.add(rdoSubtitulada);
-        rdoSubtitulada.setSelected(true);
         rdoSubtitulada.setText("Original c/subtitulos");
+        rdoSubtitulada.addActionListener(this::rdoSubtituladaActionPerformed);
 
         bgIdioma.add(rdoDoblada);
+        rdoDoblada.setSelected(true);
         rdoDoblada.setText("Doblada al español");
+        rdoDoblada.addActionListener(this::rdoDobladaActionPerformed);
 
         lblTipoSalon.setText("Tipo de Sala:");
 
@@ -104,15 +501,19 @@ public class VentanaCinePlus extends javax.swing.JFrame {
         bgTipoSala.add(rdoNormal);
         rdoNormal.setSelected(true);
         rdoNormal.setText("Normal");
+        rdoNormal.addActionListener(this::rdoNormalActionPerformed);
 
         bgTipoSala.add(rdoVIP);
         rdoVIP.setText("VIP");
+        rdoVIP.addActionListener(this::rdoVIPActionPerformed);
 
         cmbHorario.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "10:30 AM", "12:00 PM", "2:30 PM", "5:00 PM", "8:15 PM" }));
+        cmbHorario.addActionListener(this::cmbHorarioActionPerformed);
 
         lblCanBoletos.setText("Cantidad Boletos");
 
-        spnBoletos.setModel(new javax.swing.SpinnerNumberModel(0, 0, null, 1));
+        spnBoletos.setModel(new javax.swing.SpinnerNumberModel(1, 1, null, 1));
+        spnBoletos.addChangeListener(this::spnBoletosStateChanged);
 
         lblSalavalor.setText("Sala# 1 (Normal)");
 
@@ -206,6 +607,8 @@ public class VentanaCinePlus extends javax.swing.JFrame {
 
         pnlMapaAsientos.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "3. MAPA DE SILLAS- SALA #1(SALON NORMAL)", javax.swing.border.TitledBorder.LEFT, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 12), new java.awt.Color(0, 51, 153))); // NOI18N
 
+        pnlMapa.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
         javax.swing.GroupLayout pnlMapaLayout = new javax.swing.GroupLayout(pnlMapa);
         pnlMapa.setLayout(pnlMapaLayout);
         pnlMapaLayout.setHorizontalGroup(
@@ -220,7 +623,7 @@ public class VentanaCinePlus extends javax.swing.JFrame {
         jLabel11.setText("===PANTALLA===");
 
         lblLeyendaMapa.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        lblLeyendaMapa.setText("<html>Leyenda: <font color=\"#2563EB\">[Azul]</font> Ocupada <font color=\"#6B7280\">[Gris]</font> Libre <font color=\"#16A34A\">[Verde]</font> Hover <font color=\"#EAB308\">[Amarillo]</font> Sel</html>");
+        lblLeyendaMapa.setText("<html>Leyenda: <font color=\"#2563EB\">[Azul]</font> Ocupada <font color=\"#6B7280\">[Gris]</font> Libre <font color=\"#16A34A\">[Verde]</font> Hover <font color=\"#EAB308\">[Amarillo]</font> Seleccionado</html>");
 
         javax.swing.GroupLayout pnlMapaAsientosLayout = new javax.swing.GroupLayout(pnlMapaAsientos);
         pnlMapaAsientos.setLayout(pnlMapaAsientosLayout);
@@ -229,27 +632,26 @@ public class VentanaCinePlus extends javax.swing.JFrame {
             .addGroup(pnlMapaAsientosLayout.createSequentialGroup()
                 .addGroup(pnlMapaAsientosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlMapaAsientosLayout.createSequentialGroup()
-                        .addGroup(pnlMapaAsientosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(pnlMapaAsientosLayout.createSequentialGroup()
-                                .addGap(157, 157, 157)
-                                .addComponent(jLabel11))
-                            .addGroup(pnlMapaAsientosLayout.createSequentialGroup()
-                                .addGap(16, 16, 16)
-                                .addComponent(lblLeyendaMapa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(16, 16, 16)
+                        .addComponent(lblLeyendaMapa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(pnlMapaAsientosLayout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(pnlMapa, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addContainerGap())
+            .addGroup(pnlMapaAsientosLayout.createSequentialGroup()
+                .addGap(165, 165, 165)
+                .addComponent(jLabel11)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pnlMapaAsientosLayout.setVerticalGroup(
             pnlMapaAsientosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlMapaAsientosLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(lblLeyendaMapa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(10, 10, 10)
-                .addComponent(jLabel11)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel11)
+                .addGap(10, 10, 10)
                 .addComponent(pnlMapa, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
@@ -262,10 +664,10 @@ public class VentanaCinePlus extends javax.swing.JFrame {
         chkHotdog.setText("Combo Hotdog + Bebida");
         chkHotdog.addActionListener(this::chkHotdogActionPerformed);
 
-        spnPalomitas.setModel(new javax.swing.SpinnerNumberModel(0, 0, null, 1));
+        spnPalomitas.setModel(new javax.swing.SpinnerNumberModel(1, 1, null, 1));
         spnPalomitas.setEnabled(false);
 
-        spnHotdog.setModel(new javax.swing.SpinnerNumberModel(0, 0, null, 1));
+        spnHotdog.setModel(new javax.swing.SpinnerNumberModel(1, 1, null, 1));
         spnHotdog.setEnabled(false);
 
         javax.swing.GroupLayout pnlCombosLayout = new javax.swing.GroupLayout(pnlCombos);
@@ -306,14 +708,17 @@ public class VentanaCinePlus extends javax.swing.JFrame {
 
         btnGenerarResumen.setBackground(new java.awt.Color(51, 204, 0));
         btnGenerarResumen.setText("Generar Resumen (Confirmar)");
-        btnGenerarResumen.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnGenerarResumen.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnGenerarResumen.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
         lblTotalActual.setText("L. 00.00");
 
         btnLimpiarTodo.setBackground(new java.awt.Color(255, 51, 51));
-        btnLimpiarTodo.setText("Limpiar Formulario Totalmente");
+        btnLimpiarTodo.setText("Limpiar Formulario ");
+        btnLimpiarTodo.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
         txtResumen.setEditable(false);
+        txtResumen.setBackground(new java.awt.Color(204, 204, 204));
         txtResumen.setColumns(20);
         txtResumen.setRows(5);
         jScrollPane1.setViewportView(txtResumen);
@@ -323,32 +728,39 @@ public class VentanaCinePlus extends javax.swing.JFrame {
         pnlResumenCompraLayout.setHorizontalGroup(
             pnlResumenCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlResumenCompraLayout.createSequentialGroup()
-                .addGap(31, 31, 31)
                 .addGroup(pnlResumenCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnLimpiarTodo)
                     .addGroup(pnlResumenCompraLayout.createSequentialGroup()
-                        .addComponent(jLabel7)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(lblTotalActual))
-                    .addComponent(btnGenerarResumen))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(pnlResumenCompraLayout.createSequentialGroup()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 295, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 16, Short.MAX_VALUE))
+                        .addContainerGap()
+                        .addComponent(jScrollPane1))
+                    .addGroup(pnlResumenCompraLayout.createSequentialGroup()
+                        .addGroup(pnlResumenCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(btnLimpiarTodo, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(pnlResumenCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(pnlResumenCompraLayout.createSequentialGroup()
+                                    .addGap(31, 31, 31)
+                                    .addComponent(jLabel7)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                    .addComponent(lblTotalActual))
+                                .addGroup(pnlResumenCompraLayout.createSequentialGroup()
+                                    .addGap(57, 57, 57)
+                                    .addComponent(btnGenerarResumen, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addGap(0, 53, Short.MAX_VALUE)))
+                .addContainerGap())
         );
         pnlResumenCompraLayout.setVerticalGroup(
             pnlResumenCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlResumenCompraLayout.createSequentialGroup()
-                .addComponent(jScrollPane1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 489, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addGroup(pnlResumenCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel7)
                     .addComponent(lblTotalActual))
                 .addGap(18, 18, 18)
-                .addComponent(btnGenerarResumen)
+                .addComponent(btnGenerarResumen, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btnLimpiarTodo)
-                .addGap(55, 55, 55))
+                .addComponent(btnLimpiarTodo, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -363,7 +775,7 @@ public class VentanaCinePlus extends javax.swing.JFrame {
                     .addComponent(pnlPeliculaFuncion, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(pnlResumenCompra, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(27, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -377,33 +789,124 @@ public class VentanaCinePlus extends javax.swing.JFrame {
                         .addComponent(pnlCombos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(pnlMapaAsientos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(92, 92, 92))
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void chkPalomitasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkPalomitasActionPerformed
-        // TODO add your handling code here:
+        //Activa o desactiva la cantidad de palomitas segun si el combo esta marcado y recalcula el total
+        
         if (chkPalomitas.isSelected()) {
+            //Si se marca, habilita el contador y pone 1 combo por defecto
             spnPalomitas.setEnabled(true);
             spnPalomitas.setValue(1);
         } else {
+            //Si se desmarca, bloquea el contador y regresa la cantidad a 0
             spnPalomitas.setEnabled(false);
             spnPalomitas.setValue(0);
         }
+        actualizarTotalActual();
     }//GEN-LAST:event_chkPalomitasActionPerformed
 
     private void chkHotdogActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkHotdogActionPerformed
-        // TODO add your handling code here:
+        //Activa o desactiva la cantidad de Hotdogs segun si el combo esta marcado y recalcula el total
+        
         if (chkHotdog.isSelected()) {
+            //Si se marca, habilita el contador y pone 1 combo por defecto
             spnHotdog.setEnabled(true);
             spnHotdog.setValue(1);
         } else {
+            //Si se desmarca, bloquea el contador y regresa la cantidad a 0
             spnHotdog.setEnabled(false);
             spnHotdog.setValue(0);
         }
+        actualizarTotalActual();
     }//GEN-LAST:event_chkHotdogActionPerformed
+
+    private void rdoPelicula1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdoPelicula1ActionPerformed
+        //Recarga los horarios disponibles al cambiar la pelicula seleccionada
+        cargarHorariosDisponibles();
+    }//GEN-LAST:event_rdoPelicula1ActionPerformed
+
+    private void rdoDobladaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdoDobladaActionPerformed
+        //Recarga los horarios disponibles al cambiar el idioma o subtitulos
+        cargarHorariosDisponibles();
+    }//GEN-LAST:event_rdoDobladaActionPerformed
+
+    private void rdoNormalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdoNormalActionPerformed
+        //Recarga los horarios disponibles al alternar entre sala normal y VIP
+        cargarHorariosDisponibles();
+    }//GEN-LAST:event_rdoNormalActionPerformed
+
+    private void rdoPelicula2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdoPelicula2ActionPerformed
+        //Recarga los horarios disponibles al cambiar la pelicula seleccionada
+        cargarHorariosDisponibles();
+    }//GEN-LAST:event_rdoPelicula2ActionPerformed
+
+    private void rdoPelicula3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdoPelicula3ActionPerformed
+        //Recarga los horarios disponibles al cambiar la pelicula seleccionada
+        cargarHorariosDisponibles();
+    }//GEN-LAST:event_rdoPelicula3ActionPerformed
+
+    private void rdoPelicula4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdoPelicula4ActionPerformed
+        //Recarga los horarios disponibles al cambiar la pelicula seleccionada
+        cargarHorariosDisponibles();
+    }//GEN-LAST:event_rdoPelicula4ActionPerformed
+
+    private void rdoSubtituladaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdoSubtituladaActionPerformed
+        //Recarga los horarios disponibles al cambiar el idioma o subtitulos
+        cargarHorariosDisponibles();
+    }//GEN-LAST:event_rdoSubtituladaActionPerformed
+
+    private void rdoVIPActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdoVIPActionPerformed
+        //Recarga los horarios disponibles al alternar entre sala normal y VIP
+        cargarHorariosDisponibles();
+    }//GEN-LAST:event_rdoVIPActionPerformed
+
+    private void cmbHorarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbHorarioActionPerformed
+        //Sincroniza la funcion, sala y precio cuando el usuario elige otro horario manualmente
+        if (!actualizandoHorarios) {
+        sincronizarFuncionDesdeHorario();
+        }
+    }//GEN-LAST:event_cmbHorarioActionPerformed
+
+    private void spnBoletosStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnBoletosStateChanged
+        //Valida que no se pidan mas boletos que sillas libres y ajusta seleccion y total
+        
+        int solicitados = (Integer) spnBoletos.getValue();
+        int disponibles = contarSillasDisponibles();
+
+        //Si hay sala cargada y piden mas boletos de los que quedan libres, se ajusta al tope
+        if (salaActual != null && solicitados > disponibles) {
+            if (disponibles <= 0) {
+                spnBoletos.setValue(0);
+                cantidadBoletos = 0;
+                javax.swing.JOptionPane.showMessageDialog(
+                        this,
+                        "No quedan sillas disponibles en esta sala."
+                );
+            } else {
+                spnBoletos.setValue(disponibles);
+                cantidadBoletos = disponibles;
+                javax.swing.JOptionPane.showMessageDialog(
+                        this,
+                        "Solo quedan " + disponibles + " silla(s) disponible(s) en esta sala."
+                );
+            }
+        } else {
+            cantidadBoletos = solicitados;
+        }
+
+        //Si ya habia mas sillas marcadas que boletos actuales, reinicia el mapa para evitar sobrantes
+        if (sillasSeleccionadas.size() > cantidadBoletos) {
+            sillasSeleccionadas.clear();
+            dibujarMapaSillas();
+        }
+
+        actualizarTotalActual();
+    }//GEN-LAST:event_spnBoletosStateChanged
 
     /**
      * @param args the command line arguments

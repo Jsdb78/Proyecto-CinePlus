@@ -3,6 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package Modelo;
+//Clase base abstracta que representa un combo de snacks (como palomitas o hotdog)
+//dentro de CinePlus. Guarda su nombre y precio base, y hace que cada tipo de
+//combo defina cómo se calcula su precio final.
 
 /**
  *

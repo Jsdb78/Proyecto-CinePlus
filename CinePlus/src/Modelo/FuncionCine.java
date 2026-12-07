@@ -3,6 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package Modelo;
+//Clase base abstracta que representa una función de cine dentro del proyecto.
+//Guarda los datos principales de la proyección (película, hora, idioma y precio base)
+//y exige que cada tipo de sala defina cómo se calcula el boleto y de qué salón se trata.
 
 /**
  *
@@ -57,6 +60,7 @@ public abstract class FuncionCine {
         this.precioBase = precioBase;
     }
 
+    // Resume la función en una sola línea legible con película, sala, hora e idioma
     @Override
     public String toString() {
         return pelicula + " | " + getTipoSalon() + " | " + horario + " | " + idioma;
