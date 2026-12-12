@@ -710,12 +710,14 @@ public class VentanaCinePlus extends javax.swing.JFrame {
         btnGenerarResumen.setText("Generar Resumen (Confirmar)");
         btnGenerarResumen.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnGenerarResumen.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnGenerarResumen.addActionListener(this::btnGenerarResumenActionPerformed);
 
         lblTotalActual.setText("L. 00.00");
 
         btnLimpiarTodo.setBackground(new java.awt.Color(255, 51, 51));
         btnLimpiarTodo.setText("Limpiar Formulario ");
         btnLimpiarTodo.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnLimpiarTodo.addActionListener(this::btnLimpiarTodoActionPerformed);
 
         txtResumen.setEditable(false);
         txtResumen.setBackground(new java.awt.Color(204, 204, 204));
@@ -907,6 +909,85 @@ public class VentanaCinePlus extends javax.swing.JFrame {
 
         actualizarTotalActual();
     }//GEN-LAST:event_spnBoletosStateChanged
+
+    private void btnGenerarResumenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerarResumenActionPerformed
+        // Toma la selección actual, aparta las sillas elegidas y muestra el resumen en pantalla    
+
+        // Revisa que haya suficientes sillas libres para los boletos solicitados
+        int libres = contarSillasDisponibles();
+        if (cantidadBoletos > libres) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Solo quedan " + libres + " silla(s) disponible(s) en esta sala."
+            );
+            return;
+        }
+
+        // Verifica que se hayan marcado exactamente tantas sillas como boletos
+        if (sillasSeleccionadas.size() != cantidadBoletos) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Debes seleccionar exactamente " + cantidadBoletos + " silla(s) en el mapa."
+            );
+            return;
+        }
+
+        // Lee las cantidades de combos marcados (0 si el combo no está seleccionado)
+        int cantPal = 0;
+        if (chkPalomitas.isSelected()) {
+            cantPal = (Integer) spnPalomitas.getValue();
+        }
+
+        int cantHot = 0;
+        if (chkHotdog.isSelected()) {
+            cantHot = (Integer) spnHotdog.getValue();
+        }
+
+        // Crea la venta con los datos actuales para generar el ticket
+        Venta venta = new Venta(
+                funcionActual,
+                salaActual,
+                cantidadBoletos,
+                new ArrayList<String>(sillasSeleccionadas),
+                comboPalomitasBase,
+                cantPal,
+                comboHotdogBase,
+                cantHot
+        );
+
+        // Apartar las sillas elegidas en la sala para que pasen a estado ocupado
+        for (int i = 0; i < sillasSeleccionadas.size(); i++) {
+            salaActual.reservarSilla(sillasSeleccionadas.get(i));
+        }
+
+        // Muestra el resumen en pantalla y redibuja el mapa con las sillas ya ocupadas
+        txtResumen.setText(venta.generarResumen());
+        sillasSeleccionadas.clear();
+        dibujarMapaSillas();
+        actualizarTotalActual();
+    }//GEN-LAST:event_btnGenerarResumenActionPerformed
+
+    private void btnLimpiarTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarTodoActionPerformed
+        // Regresa los controles, boletos, combos, sillas y resumen a su estado inicial 
+        
+        // Vuelve a la selección inicial de película, idioma y tipo de sala
+        rdoPelicula1.setSelected(true);
+        rdoDoblada.setSelected(true);
+        rdoNormal.setSelected(true);
+
+        // Reinicia la cantidad de boletos y apaga/limpia los combos
+        spnBoletos.setValue(1);
+        cantidadBoletos = 1;
+        reiniciarCombos();
+
+        // Limpia el área de resumen y vacía las sillas marcadas
+        txtResumen.setText("");
+        sillasSeleccionadas.clear();
+
+        // Recarga horarios según la selección inicial y refresca el total
+        cargarHorariosDisponibles();
+        actualizarTotalActual();
+    }//GEN-LAST:event_btnLimpiarTodoActionPerformed
 
     /**
      * @param args the command line arguments
