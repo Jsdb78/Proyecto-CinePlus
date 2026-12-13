@@ -70,51 +70,51 @@ public class VentanaCinePlus extends javax.swing.JFrame {
         
         //SALAS #1 al #6 (Normal)
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionNormal("Avengers Doomsday", "10:30 AM", "Doblada al español", 120.0), sala1));
+            new FuncionNormal("Avengers Doomsday", "10:30 AM", "Doblada al español", 120.0), new Sala(1,4,6)));
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionNormal("Avengers Doomsday", "2:30 PM", "Original c/subtitulos", 120.0), sala1));
+            new FuncionNormal("Avengers Doomsday", "2:30 PM", "Original c/subtitulos", 120.0), new Sala(1,4,6)));
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionNormal("Toy Story 5", "5:00 PM", "Original c/subtitulos", 120.0), sala1));
+            new FuncionNormal("Toy Story 5", "5:00 PM", "Original c/subtitulos", 120.0), new Sala(1,4,6)));
         
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionNormal("Dune: Messiah", "12:00 PM", "Original c/subtitulos", 120.0), sala2));
+            new FuncionNormal("Dune: Messiah", "12:00 PM", "Original c/subtitulos", 120.0), new Sala(2,4,6)));
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionNormal("Dune: Messiah", "5:00 PM", "Doblada al español", 120.0), sala2));
+            new FuncionNormal("Dune: Messiah", "5:00 PM", "Doblada al español", 120.0), new Sala(2,4,6)));
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionNormal("La galerista", "8:15 PM", "Doblada al español", 120.0), sala2));
+            new FuncionNormal("La galerista", "8:15 PM", "Doblada al español", 120.0), new Sala(2,4,6)));
         
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionNormal("La galerista", "10:30 AM", "Doblada al español", 120.0), sala3));
+            new FuncionNormal("La galerista", "10:30 AM", "Doblada al español", 120.0), new Sala(3,4,6)));
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionNormal("La galerista", "2:30 PM", "Original c/subtitulos", 120.0), sala3));
+            new FuncionNormal("La galerista", "2:30 PM", "Original c/subtitulos", 120.0), new Sala(3,4,6)));
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionNormal("Avengers Doomsday", "8:15 PM", "Doblada al español", 120.0), sala3));
+            new FuncionNormal("Avengers Doomsday", "8:15 PM", "Doblada al español", 120.0), new Sala(3,4,6)));
         
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionNormal("Toy Story 5", "12:00 PM", "Doblada al español", 120.0), sala4));
+            new FuncionNormal("Toy Story 5", "12:00 PM", "Doblada al español", 120.0), new Sala(4,4,6)));
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionNormal("Toy Story 5", "2:30 PM", "Original c/subtitulos", 120.0), sala4));
+            new FuncionNormal("Toy Story 5", "2:30 PM", "Original c/subtitulos", 120.0), new Sala(4,4,6)));
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionNormal("Dune: Messiah", "8:15 PM", "Original c/subtitulos", 120.0), sala4));
+            new FuncionNormal("Dune: Messiah", "8:15 PM", "Original c/subtitulos", 120.0), new Sala(4,4,6)));
 
         //SALAS #5 Y #6 (VIP)
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionVIP("Avengers Doomsday", "5:00 PM", "Original c/subtitulos", 170.0), sala5));
+            new FuncionVIP("Avengers Doomsday", "5:00 PM", "Original c/subtitulos", 170.0), new Sala(5,2,4)));
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionVIP("Avengers Doomsday", "8:15 PM", "Doblada al español", 170.0), sala5));
+            new FuncionVIP("Avengers Doomsday", "8:15 PM", "Doblada al español", 170.0), new Sala(5,2,4)));
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionVIP("Dune: Messiah", "2:30 PM", "Original c/subtitulos", 170.0), sala5));
+            new FuncionVIP("Dune: Messiah", "2:30 PM", "Original c/subtitulos", 170.0), new Sala(5,2,4)));
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionVIP("Dune: Messiah", "8:15 PM", "Doblada al español", 170.0), sala5));
+            new FuncionVIP("Dune: Messiah", "10:30 PM", "Doblada al español", 170.0), new Sala(5,2,4)));
         
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionVIP("La galerista", "5:00 PM", "Original c/subtitulos", 170.0), sala6));
+            new FuncionVIP("La galerista", "5:00 PM", "Original c/subtitulos", 170.0), new Sala(6,2,4)));
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionVIP("La galerista", "8:15 PM", "Doblada al español", 170.0), sala6));
+            new FuncionVIP("La galerista", "8:15 PM", "Doblada al español", 170.0), new Sala(6,2,4)));
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionVIP("Toy Story 5", "2:30 PM", "Doblada al español", 170.0), sala6));
+            new FuncionVIP("Toy Story 5", "2:30 PM", "Doblada al español", 170.0), new Sala(6,2,4)));
         catalogoFunciones.add(new DetalleFuncion(
-            new FuncionVIP("Toy Story 5", "5:00 PM", "Original c/subtitulos", 170.0), sala6));
+            new FuncionVIP("Toy Story 5", "10:30 PM", "Original c/subtitulos", 170.0), new Sala(6,2,4)));
     }
       
     // Valida la pelicula seleccionada del usuario
@@ -314,14 +314,19 @@ public class VentanaCinePlus extends javax.swing.JFrame {
                 
                 if(!disponible){
                     //Silla ocupada: se muestra en azul y no se puede pulsar
+                    btnsilla.setOpaque(true);
+                    btnsilla.setContentAreaFilled(true);
                     btnsilla.setBackground(colorOcupado);
                     btnsilla.setForeground(java.awt.Color.WHITE);
                     btnsilla.setEnabled(false);
                     btnsilla.setToolTipText("Ocupada");
                 }else{
                     //Silla libre: se muestra en gris con efecto verde al pasar el mouse
+                    btnsilla.setOpaque(true);
+                    btnsilla.setContentAreaFilled(true);
                     btnsilla.setBackground(colorLibre);
                     btnsilla.setForeground(java.awt.Color.WHITE);
+                    btnsilla.setEnabled(true);
                     btnsilla.setToolTipText("Libre");
                     
                     btnsilla.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -605,7 +610,7 @@ public class VentanaCinePlus extends javax.swing.JFrame {
                 .addContainerGap(17, Short.MAX_VALUE))
         );
 
-        pnlMapaAsientos.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "3. MAPA DE SILLAS- SALA #1(SALON NORMAL)", javax.swing.border.TitledBorder.LEFT, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 12), new java.awt.Color(0, 51, 153))); // NOI18N
+        pnlMapaAsientos.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "3. MAPA DE SILLAS", javax.swing.border.TitledBorder.LEFT, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 12), new java.awt.Color(0, 51, 153))); // NOI18N
 
         pnlMapa.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
@@ -632,26 +637,27 @@ public class VentanaCinePlus extends javax.swing.JFrame {
             .addGroup(pnlMapaAsientosLayout.createSequentialGroup()
                 .addGroup(pnlMapaAsientosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlMapaAsientosLayout.createSequentialGroup()
-                        .addGap(16, 16, 16)
-                        .addComponent(lblLeyendaMapa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(pnlMapaAsientosLayout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(pnlMapa, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addComponent(pnlMapa, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(pnlMapaAsientosLayout.createSequentialGroup()
+                        .addGroup(pnlMapaAsientosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(pnlMapaAsientosLayout.createSequentialGroup()
+                                .addGap(187, 187, 187)
+                                .addComponent(jLabel11))
+                            .addGroup(pnlMapaAsientosLayout.createSequentialGroup()
+                                .addGap(32, 32, 32)
+                                .addComponent(lblLeyendaMapa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
-            .addGroup(pnlMapaAsientosLayout.createSequentialGroup()
-                .addGap(165, 165, 165)
-                .addComponent(jLabel11)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pnlMapaAsientosLayout.setVerticalGroup(
             pnlMapaAsientosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlMapaAsientosLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(lblLeyendaMapa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel11)
                 .addGap(10, 10, 10)
+                .addComponent(jLabel11)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(pnlMapa, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
@@ -722,6 +728,7 @@ public class VentanaCinePlus extends javax.swing.JFrame {
         txtResumen.setEditable(false);
         txtResumen.setBackground(new java.awt.Color(204, 204, 204));
         txtResumen.setColumns(20);
+        txtResumen.setLineWrap(true);
         txtResumen.setRows(5);
         jScrollPane1.setViewportView(txtResumen);
 
@@ -913,8 +920,17 @@ public class VentanaCinePlus extends javax.swing.JFrame {
     private void btnGenerarResumenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerarResumenActionPerformed
         // Toma la selección actual, aparta las sillas elegidas y muestra el resumen en pantalla    
 
-        // Revisa que haya suficientes sillas libres para los boletos solicitados
+        // Revisa que exista al menos una silla disponible en la sala antes de continuar
         int libres = contarSillasDisponibles();
+        if (libres <= 0) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "No hay sillas disponibles en esta sala para generar un recibo."
+            );
+            return;
+        }        
+
+        // Revisa que haya suficientes sillas libres para los boletos solicitados
         if (cantidadBoletos > libres) {
             javax.swing.JOptionPane.showMessageDialog(
                     this,
@@ -961,30 +977,60 @@ public class VentanaCinePlus extends javax.swing.JFrame {
         }
 
         // Muestra el resumen en pantalla y redibuja el mapa con las sillas ya ocupadas
-        txtResumen.setText(venta.generarResumen());
+        if (!txtResumen.getText().isEmpty()) {
+            txtResumen.append("\n==============================\n\n");
+        }
+        txtResumen.append(venta.generarResumen() + "\n");
+        
         sillasSeleccionadas.clear();
         dibujarMapaSillas();
         actualizarTotalActual();
-    }//GEN-LAST:event_btnGenerarResumenActionPerformed
-
-    private void btnLimpiarTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarTodoActionPerformed
-        // Regresa los controles, boletos, combos, sillas y resumen a su estado inicial 
         
-        // Vuelve a la selección inicial de película, idioma y tipo de sala
+        // Regresa las selecciones al inicio para el siguiente turno manteniendo el historial de recibos
         rdoPelicula1.setSelected(true);
         rdoDoblada.setSelected(true);
         rdoNormal.setSelected(true);
 
-        // Reinicia la cantidad de boletos y apaga/limpia los combos
         spnBoletos.setValue(1);
         cantidadBoletos = 1;
         reiniciarCombos();
 
-        // Limpia el área de resumen y vacía las sillas marcadas
-        txtResumen.setText("");
-        sillasSeleccionadas.clear();
+        cargarHorariosDisponibles();
+        actualizarTotalActual();
+    }//GEN-LAST:event_btnGenerarResumenActionPerformed
 
-        // Recarga horarios según la selección inicial y refresca el total
+    private void btnLimpiarTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarTodoActionPerformed
+        //Pide confirmacion y si el usuario acepta, reinicia todo el sistema a su estado inicial
+        
+        int opcion = javax.swing.JOptionPane.showConfirmDialog(
+                this,
+                "¿Estás seguro de que deseas reiniciar todo? Se borrarán los recibos y las reservas de sillas.",
+                "Confirmar reinicio",
+                javax.swing.JOptionPane.YES_NO_OPTION
+        );
+
+        // Si el usuario elige No o cierra la ventana, no hace nada
+        if (opcion != javax.swing.JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        // Vuelve a crear las funciones y salas para que todas las sillas queden libres como al inicio
+        inicializarFunciones();
+
+        // Regresa los controles de función, boletos y combos a su estado inicial
+        rdoPelicula1.setSelected(true);
+        rdoDoblada.setSelected(true);
+        rdoNormal.setSelected(true);
+
+        spnBoletos.setValue(1);
+        cantidadBoletos = 1;
+        reiniciarCombos();
+
+        // Limpia las sillas seleccionadas y borra el historial de recibos
+        sillasSeleccionadas.clear();
+        txtResumen.setText("");
+
+        // Recarga los horarios, el mapa de sillas limpio y el total inicial
         cargarHorariosDisponibles();
         actualizarTotalActual();
     }//GEN-LAST:event_btnLimpiarTodoActionPerformed
