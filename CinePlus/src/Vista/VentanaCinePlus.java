@@ -918,9 +918,9 @@ public class VentanaCinePlus extends javax.swing.JFrame {
     }//GEN-LAST:event_spnBoletosStateChanged
 
     private void btnGenerarResumenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerarResumenActionPerformed
-        // Toma la selección actual, aparta las sillas elegidas y muestra el resumen en pantalla    
+        //Toma la selección actual, aparta las sillas elegidas y muestra el resumen en pantalla    
 
-        // Revisa que exista al menos una silla disponible en la sala antes de continuar
+        //Revisa que exista al menos una silla disponible en la sala antes de continuar
         int libres = contarSillasDisponibles();
         if (libres <= 0) {
             javax.swing.JOptionPane.showMessageDialog(
@@ -930,7 +930,7 @@ public class VentanaCinePlus extends javax.swing.JFrame {
             return;
         }        
 
-        // Revisa que haya suficientes sillas libres para los boletos solicitados
+        //Revisa que haya suficientes sillas libres para los boletos solicitados
         if (cantidadBoletos > libres) {
             javax.swing.JOptionPane.showMessageDialog(
                     this,
@@ -939,7 +939,7 @@ public class VentanaCinePlus extends javax.swing.JFrame {
             return;
         }
 
-        // Verifica que se hayan marcado exactamente tantas sillas como boletos
+        //Verifica que se hayan marcado exactamente tantas sillas como boletos
         if (sillasSeleccionadas.size() != cantidadBoletos) {
             javax.swing.JOptionPane.showMessageDialog(
                     this,
@@ -948,7 +948,7 @@ public class VentanaCinePlus extends javax.swing.JFrame {
             return;
         }
 
-        // Lee las cantidades de combos marcados (0 si el combo no está seleccionado)
+        //Lee las cantidades de combos marcados (0 si el combo no esta seleccionado)
         int cantPal = 0;
         if (chkPalomitas.isSelected()) {
             cantPal = (Integer) spnPalomitas.getValue();
@@ -959,7 +959,7 @@ public class VentanaCinePlus extends javax.swing.JFrame {
             cantHot = (Integer) spnHotdog.getValue();
         }
 
-        // Crea la venta con los datos actuales para generar el ticket
+        //Crea la venta con los datos actuales para generar el ticket
         Venta venta = new Venta(
                 funcionActual,
                 salaActual,
@@ -971,12 +971,12 @@ public class VentanaCinePlus extends javax.swing.JFrame {
                 cantHot
         );
 
-        // Apartar las sillas elegidas en la sala para que pasen a estado ocupado
+        //Apartar las sillas elegidas en la sala para que pasen a estado ocupado
         for (int i = 0; i < sillasSeleccionadas.size(); i++) {
             salaActual.reservarSilla(sillasSeleccionadas.get(i));
         }
 
-        // Muestra el resumen en pantalla y redibuja el mapa con las sillas ya ocupadas
+        //Muestra el resumen en pantalla y redibuja el mapa con las sillas ya ocupadas
         if (!txtResumen.getText().isEmpty()) {
             txtResumen.append("\n==============================\n\n");
         }
@@ -986,7 +986,7 @@ public class VentanaCinePlus extends javax.swing.JFrame {
         dibujarMapaSillas();
         actualizarTotalActual();
         
-        // Regresa las selecciones al inicio para el siguiente turno manteniendo el historial de recibos
+        //Regresa las selecciones al inicio para el siguiente turno manteniendo el historial de recibos
         rdoPelicula1.setSelected(true);
         rdoDoblada.setSelected(true);
         rdoNormal.setSelected(true);
@@ -1009,15 +1009,15 @@ public class VentanaCinePlus extends javax.swing.JFrame {
                 javax.swing.JOptionPane.YES_NO_OPTION
         );
 
-        // Si el usuario elige No o cierra la ventana, no hace nada
+        //Si el usuario elige No o cierra la ventana, no hace nada
         if (opcion != javax.swing.JOptionPane.YES_OPTION) {
             return;
         }
 
-        // Vuelve a crear las funciones y salas para que todas las sillas queden libres como al inicio
+        //Vuelve a crear las funciones y salas para que todas las sillas queden libres como al inicio
         inicializarFunciones();
 
-        // Regresa los controles de función, boletos y combos a su estado inicial
+        //Regresa los controles de funcion, boletos y combos a su estado inicial
         rdoPelicula1.setSelected(true);
         rdoDoblada.setSelected(true);
         rdoNormal.setSelected(true);
@@ -1026,11 +1026,11 @@ public class VentanaCinePlus extends javax.swing.JFrame {
         cantidadBoletos = 1;
         reiniciarCombos();
 
-        // Limpia las sillas seleccionadas y borra el historial de recibos
+        //Limpia las sillas seleccionadas y borra el historial de recibos
         sillasSeleccionadas.clear();
         txtResumen.setText("");
 
-        // Recarga los horarios, el mapa de sillas limpio y el total inicial
+        //Recarga los horarios, el mapa de sillas limpio y el total inicial
         cargarHorariosDisponibles();
         actualizarTotalActual();
     }//GEN-LAST:event_btnLimpiarTodoActionPerformed
